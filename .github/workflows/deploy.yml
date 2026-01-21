@@ -48,10 +48,11 @@ jobs:
         docker push $REGION-docker.pkg.dev/$PROJECT_ID/$GAR_REPO/$IMAGE_NAME:${{ github.sha }}
 
     - name: Get GKE credentials
-      run: |
-        gcloud container clusters get-credentials $CLUSTER_NAME \
-          --region $REGION \
-          --project $PROJECT_ID
+      uses: google-github-actions/get-gke-credentials@v2
+      with:
+        cluster_name: ${{ env.CLUSTER_NAME }}
+        location: ${{ env.REGION }}
+        project_id: ${{ env.PROJECT_ID }}
 
     - name: Deploy to GKE
       run: |
